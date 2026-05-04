@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman Game</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1530'/%3E%3Cpath d='M18 50V14h8v14h12V14h8v36h-8V36H26v14z' fill='%23e6f0ff'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="game-card">
+
+      <!-- CATEGORY SCREEN -->
+      <div id="category-screen" class="screen">
+        <p class="eyebrow">Classic Word Game</p>
+        <h1>Hangman</h1>
+        <p class="screen-copy">
+          Pick a category and save the arcade mascot before the full rig locks into place.
+        </p>
+
+        <div class="category-grid">
+          <button class="category-btn" data-category="ilfggpets" type="button">ilfgg pets</button>
+          <button class="category-btn" data-category="ilfgggames" type="button">ilfgg games</button>
+          <button class="category-btn" data-category="mlpcharacters" type="button">mlp characters</button>
+          <button class="category-btn" data-category="crocheting" type="button">crocheting</button>
+          <button class="category-btn" data-category="brainrotgames" type="button">brainrotgames</button>
+        </div>
+      </div>
+
+      <!-- GAME SCREEN -->
+      <div id="game-screen" class="screen hidden">
+        <div class="game-layout">
+
+          <!-- VISUAL PANEL -->
+          <section class="visual-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Mascot Chamber</p>
+                <h2 class="panel-title">Reactive Hangman</h2>
+              </div>
+
+              <div class="danger-meter" aria-live="polite">
+                <div class="danger-meter-head">
+                  <span class="meter-label">Danger meter</span>
+                  <strong id="mistake-count">0 / 10</strong>
+                </div>
+
+                <div class="meter-track">
+                  <span id="meter-fill" class="meter-fill"></span>
+                </div>
+
+                <p id="meter-copy" class="meter-copy">
+                  Stage clear. No parts locked in yet.
+                </p>
+              </div>
+            </div>
+
+            <div class="hangman-frame" data-stage="0">
+              <svg id="hangman-svg" viewBox="0 0 200 250">
+
+                <g class="draw" data-stage="1">
+                  <line class="stage-piece" x1="20" y1="230" x2="180" y2="230" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw" data-stage="2">
+                  <line class="stage-piece" x1="50" y1="230" x2="50" y2="20" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw" data-stage="3">
+                  <line class="stage-piece" x1="50" y1="20" x2="130" y2="20" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw" data-stage="4">
+                  <line class="stage-piece" x1="130" y1="20" x2="130" y2="50" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw head-group" data-stage="5">
+                  <circle class="stage-piece" cx="130" cy="65" r="15" stroke="white" stroke-width="4" fill="none"/>
+                </g>
+
+                <g class="draw" data-stage="6">
+                  <line class="stage-piece" x1="130" y1="80" x2="130" y2="140" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw arm-left-group" data-stage="7">
+                  <line class="stage-piece" x1="130" y1="95" x2="105" y2="120" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw arm-right-group" data-stage="8">
+                  <line class="stage-piece" x1="130" y1="95" x2="155" y2="120" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw" data-stage="9">
+                  <line class="stage-piece" x1="130" y1="140" x2="105" y2="180" stroke="white" stroke-width="4"/>
+                </g>
+
+                <g class="draw" data-stage="10">
+                  <line class="stage-piece" x1="130" y1="140" x2="155" y2="180" stroke="white" stroke-width="4"/>
+                </g>
+
+              </svg>
+            </div>
+          </section>
+
+          <!-- PLAY PANEL -->
+          <section class="play-panel">
+            <p class="eyebrow">Guess the word</p>
+
+            <div id="status-banner" class="status-banner">
+              <h2 id="status-title">Pick letters carefully.</h2>
+              <p id="status-text">
+                Each miss locks another part of the mascot into place.
+              </p>
+            </div>
+
+            <div id="word"></div>
+            <div id="keyboard"></div>
+
+            <div class="game-actions">
+              <button id="restart" type="button">Restart Game</button>
+              <button id="main-menu" type="button">Main Menu</button>
+            </div>
+          </section>
+
+          <!-- FRIEND PANEL -->
+          <aside class="photo-panel">
+            <p class="eyebrow">Friend Meter</p>
+
+            <div class="friend-card">
+              <div class="friend-photo-wrap">
+                <img
+                  id="friend-photo"
+                  class="friend-photo"
+                  src="assets/friend/neutral.jpg"
+                  alt="Your friend reacting to the game"
+                >
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
